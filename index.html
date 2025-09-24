@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sadhvik Reddy Vutkur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" role="region" aria-labelledby="name">
+      <div class="media">
+        <!-- Replace src with your photo -->
+        <img class="avatar" src="sadhvik.jpg" alt="Portrait of Your Name" />
+      </div>
+
+      <div class="content">
+        <h1 id="name">Sadhvik Reddy Vutkur<span class="aka"></span></h1>
+
+        <p class="subtitle">CSE 305-01, Fall 2025 – Teaching Assistant</p>
+        <p class="meta">CS Masters Student at Stony Brook University</p>
+
+        <div class="block">
+          <p class="label">Email:</p>
+          <p>
+            <a class="link" href="mailto:svutkur@cs.stonybrook.edu">
+              svutkur@cs.stonybrook.edu
+            </a>
+          </p>
+          <p class="note">
+            (Please include <span class="tag">[CSE305]</span> in the subject line to help me filter your email and avoid missing your email. Thank you!)
+          </p>
+        </div>
+
+        <hr class="divider" aria-hidden="true" />
+
+        <div class="grid-2">
+          <div class="block">
+            <p class="label">Office Hours:</p>
+            <p>Thursday, 3:00PM – 5:00 PM (From 10/2/2025) or by appointment</p>
+          </div>
+          <div class="block">
+            <p class="label">Zoom Link:</p>
+            <!-- Replace # with your Zoom URL -->
+            <p><a class="link" href="https://us04web.zoom.us/j/78529917591?pwd=JNbTSGaNdkY2PrpdgkETuRot8fWFFq.1" target="_blank" rel="noopener">link</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>© <span id="year"></span> Sadhvik</p>
+    </footer>
+  </main>
+
+  <script>
+    // Simple year updater
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

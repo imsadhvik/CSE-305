@@ -1,0 +1,162 @@
+/* ------- Theme ------- */
+:root{
+  --bg: #0c1220;
+  --card: #131a2a;
+  --text: #e7ebf3;
+  --text-dim: #b6bed1;
+  --line: #223051;
+  --accent: #7fb3ff;
+  --tag-bg: #1b2a4a;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 18px;
+}
+
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --text:#0f172a;
+    --text-dim:#515b72;
+    --line:#e6e9f1;
+    --accent:#2b6fff;
+    --tag-bg:#eef3ff;
+    --shadow:0 10px 30px rgba(20,30,60,.08);
+  }
+}
+
+/* ------- Base ------- */
+*{ box-sizing:border-box }
+html,body{ height:100% }
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  background: radial-gradient(1200px 800px at 20% -10%, #14203b 0%, transparent 55%),
+              radial-gradient(1200px 800px at 120% 110%, #0a1020 0%, transparent 50%),
+              var(--bg);
+  color:var(--text);
+  line-height:1.55;
+}
+
+/* ------- Layout ------- */
+.wrap{
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:48px 16px 24px;
+}
+
+.card{
+  width:min(980px, 100%);
+  display:grid;
+  grid-template-columns: 200px 1fr;
+  gap:28px;
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.04);
+}
+
+.media{ display:flex; align-items:flex-start; justify-content:center }
+.avatar{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow: 0 12px 24px rgba(0,0,0,.25);
+}
+
+.content{ min-width:0 } /* allow wrapping inside the column */
+
+h1{
+  margin:0 0 6px;
+  font-weight:700;
+  font-size: clamp(1.6rem, 2.4vw + 1rem, 2.25rem);
+  letter-spacing:.2px;
+}
+.aka{
+  font-weight:600;
+  color:var(--text-dim);
+}
+
+.subtitle{
+  margin:.25rem 0 0;
+  color:var(--text-dim);
+  font-weight:500;
+}
+
+.meta{
+  margin:.35rem 0 0;
+  color:var(--text-dim);
+}
+
+.block{ margin:1rem 0 .5rem }
+.label{
+  font-size:.9rem;
+  letter-spacing:.4px;
+  color:var(--text-dim);
+  margin:0 0 .15rem;
+  text-transform:uppercase;
+}
+
+.link{
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px dashed color-mix(in oklab, var(--accent) 60%, transparent);
+}
+.link:hover{ text-decoration:underline }
+
+.note{
+  margin:.35rem 0 0;
+  color:var(--text-dim);
+  font-size:.95rem;
+}
+
+.tag{
+  background:var(--tag-bg);
+  color:var(--text);
+  padding:.1rem .45rem;
+  border-radius:.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size:.85em;
+}
+
+.divider{
+  border:0;
+  height:1px;
+  background:linear-gradient(to right, transparent, var(--line), transparent);
+  margin:16px 0;
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:20px;
+}
+
+/* ------- Footer ------- */
+.foot{
+  width:min(980px, 100%);
+  color:var(--text-dim);
+  font-size:.9rem;
+  text-align:center;
+  padding:18px 8px 0;
+}
+
+/* ------- Responsive ------- */
+@media (max-width: 760px){
+  .card{
+    grid-template-columns: 1fr;
+    gap:18px;
+    padding:22px;
+  }
+  .media{ justify-content:flex-start }
+  .avatar{
+    width:120px;
+    height:120px;
+    border-radius:14px;
+  }
+  .grid-2{ grid-template-columns: 1fr }
+}
